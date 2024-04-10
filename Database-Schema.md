@@ -1,1 +1,1 @@
-<img width="849" alt="Screenshot 2024-04-09 at 8 41 59 PM" src="https://github.com/nmilinovich/SearchingScienceCapstoneProject/assets/116532967/df9f2e18-b50a-4f48-8a5a-9b321758ad13">
+<img width="809" alt="Screenshot 2024-04-10 at 4 01 16 PM" src="https://github.com/nmilinovich/SearchingScienceCapstoneProject/assets/116532967/1615bd66-408a-43fd-a9a2-ba95ec1fe36b">
