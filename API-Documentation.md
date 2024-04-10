@@ -326,11 +326,12 @@ Returns the user's Questions.
   * Body:
 
     ```json
-        {
+       {
          "id": 1,
          "userId": 1,
          "title": "why",
          "description": "does it work like this",
+         "image": "url",
          "comments": [
            {
            "id": 1,
@@ -340,8 +341,8 @@ Returns the user's Questions.
            "title": "need this info",
            "description": "need to know",
            },
-         ],
-         "Likes": [
+          ],
+          "Likes": [
              {
                "id": 2,
                "userId": 1,
@@ -349,7 +350,7 @@ Returns the user's Questions.
                "likeId": 1,
                "dislike": false,
              },
-         ],
+          ],
          "answers: [
             {
               "id": 1,
@@ -357,6 +358,7 @@ Returns the user's Questions.
               "questionId": 1,
               "title": "My answer",
               "description": "My description",
+              "image": "url",
               "Comments": [
                   {
                   "id": 1,
@@ -386,7 +388,7 @@ Returns the user's Questions.
                   ],
             },
           ]
-        }
+       }
     ```
 
 * Error response: Question with given id does not exist
@@ -726,4 +728,209 @@ Deletes a user's existing Answer.
     }
     ```
 
+## Likes
+
+### Add a like or dislike to a Question or Answer
+
+Creates a positive or negative vote on question or answer.
+
+* Require Authentication: true
+* Require Authorization: User cannot already be associated to a like related to specific question or answer.
+* Request
+  * Method: POST
+  * URL: '/api/likes'
+  * Body:
+
+    ```json
+    {
+      "likeableType": "question"
+      "likeableId": 1
+      "dislike": false
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "userId": 3,
+      "likeableType": "question",
+      "likeableId": 1,
+      "dislike": false,
+    }
+    ```
+
+### Change a like or dislike of a Question or Answer to the opposite.
+
+Changes status of the like.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: '/api/likes/:likeId'
+  * Body:
+
+    ```json
+    {
+      "dislike": true
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "userId": 3,
+      "likeableType": "question",
+      "likeableId": 1,
+      "dislike": true,
+    }
+    ```
+
+### Delete a like
+
+Removes a like or dislike created by the user.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: '/api/likes/:likeId'
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+
+* Error response: Couldn't find a like with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Like couldn't be found"
+    }
+    ```
+
 ## Images
+
+### Add an image to a Question or Answer
+
+Creates an image for a question or answer.
+
+* Require Authentication: true
+* Require Authorization: User must own the specified question or answer.
+* Request
+  * Method: POST
+  * URL: '/api/images'
+  * Body:
+
+    ```json
+    {
+      "imageableType": "question",
+      "imageableId": 1
+      "url": "url"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "userId": 3,
+      "imageableType": "question",
+      "imageableId": 1,
+      "url": "url",
+    }
+    ```
+
+### Change an image of a Question or Answer.
+
+Changes an image of a question or answer.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: '/api/images/:imageId'
+  * Body:
+
+    ```json
+    {
+      "url": " new url"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "userId": 3,
+      "likeableType": "question",
+      "likeableId": 1,
+      "url": "new url",
+    }
+    ```
+
+### Delete an image from an associated question or answer.
+
+Removes an image created by the user.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: '/api/images/:imageId'
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+
+
+* Error response: Couldn't find an Answer with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Image couldn't be found"
+    }
+    ```
