@@ -1,0 +1,5 @@
+![IMG_1542](https://github.com/nmilinovich/SearchingScienceCapstoneProject/assets/116532967/24580d44-8c8d-4b24-a6a2-2ce9501b24e0)
+![IMG_1543](https://github.com/nmilinovich/SearchingScienceCapstoneProject/assets/116532967/d993cdf9-3b8c-4a18-812c-70931cd9d5f9)
+![IMG_1544](https://github.com/nmilinovich/SearchingScienceCapstoneProject/assets/116532967/b55919a4-377b-4789-8b85-7f81b99235cd)
+![IMG_1545](https://github.com/nmilinovich/SearchingScienceCapstoneProject/assets/116532967/1a7cf0d2-68cf-4600-9933-83d4afd15cbe)
+![IMG_1546](https://github.com/nmilinovich/SearchingScienceCapstoneProject/assets/116532967/acd09b58-4f88-4336-a29b-ae65382b9aea)
