@@ -259,7 +259,9 @@ Returns the user's Questions.
          "userId": 1,
          "title": "why",
          "description": "does it work like this",
-         "bookmarkId": 1
+         "bookmarkId": 1,
+         "Images": [],
+         "numLikes": 0
         },
                 {
          "id": 2,
@@ -267,6 +269,8 @@ Returns the user's Questions.
          "title": "how",
          "description": "will it work like this",
          "bookmarkId": 1
+         "Images": [],
+         "numLikes": 0
         }
       ]
     }
