@@ -395,6 +395,119 @@ Returns the user's Questions.
        }
     ```
 
+
+or currently
+
+   ```json
+{
+    "Question": {
+        "id": 1,
+        "userId": 1,
+        "title": "How do I find out health things",
+        "description": "These are my legitimate concerns",
+        "type": "biology",
+        "createdAt": "2024-04-15T08:56:06.119Z",
+        "updatedAt": "2024-04-15T08:56:06.119Z",
+        "Answers": [
+            {
+                "id": 1,
+                "userId": 1,
+                "questionId": 1,
+                "description": "Answer 1",
+                "createdAt": "2024-04-15T08:56:06.123Z",
+                "updatedAt": "2024-04-15T08:56:06.123Z",
+                "Images": [
+                    {
+                        "id": 3,
+                        "userId": 1,
+                        "imageableType": "answer",
+                        "imageableId": 1,
+                        "url": "url 3",
+                        "createdAt": "2024-04-15T08:56:06.135Z",
+                        "updatedAt": "2024-04-15T08:56:06.135Z"
+                    }
+                ],
+                "Comments": [
+                    {
+                        "id": 6,
+                        "userId": 1,
+                        "commentableType": "answer",
+                        "commentableId": 1,
+                        "description": "Comment 6",
+                        "createdAt": "2024-04-15T08:56:06.128Z",
+                        "updatedAt": "2024-04-15T08:56:06.128Z",
+                        "numLikes": 0
+                    }
+                ],
+                "numLikes": 2
+            },
+            {
+                "id": 4,
+                "userId": 1,
+                "questionId": 2,
+                "description": "Answer 4",
+                "createdAt": "2024-04-15T08:56:06.123Z",
+                "updatedAt": "2024-04-15T08:56:06.123Z",
+                "Images": [],
+                "Comments": [
+                    {
+                        "id": 9,
+                        "userId": 3,
+                        "commentableType": "answer",
+                        "commentableId": 4,
+                        "description": "Comment 9",
+                        "createdAt": "2024-04-15T08:56:06.128Z",
+                        "updatedAt": "2024-04-15T08:56:06.128Z",
+                        "numLikes": 0
+                    }
+                ],
+                "numLikes": 0
+            },
+            {
+                "id": 7,
+                "userId": 1,
+                "questionId": 3,
+                "description": "Answer 7",
+                "createdAt": "2024-04-15T08:56:06.123Z",
+                "updatedAt": "2024-04-15T08:56:06.123Z",
+                "Images": [],
+                "Comments": [],
+                "numLikes": 0
+            }
+        ],
+        "Comments": [
+            {
+                "id": 1,
+                "userId": 1,
+                "commentableType": "question",
+                "commentableId": 1,
+                "description": "Comment 1",
+                "createdAt": "2024-04-15T08:56:06.128Z",
+                "updatedAt": "2024-04-15T08:56:06.128Z",
+                "numLikes": 0
+            },
+            {
+                "id": 2,
+                "userId": 2,
+                "commentableType": "question",
+                "commentableId": 1,
+                "description": "Comment 2",
+                "createdAt": "2024-04-15T08:56:06.128Z",
+                "updatedAt": "2024-04-15T08:56:06.128Z",
+                "numLikes": 0
+            }
+        ],
+        "Images": [
+            {
+                "url": "url 1"
+            }
+        ],
+        "numLikes": -1
+    }
+}
+   ```
+
+
 * Error response: Question with given id does not exist
   * Status Code: 404
   * Headers:
