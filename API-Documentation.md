@@ -1003,12 +1003,14 @@ Changes an image of a question or answer.
 
 * Require Authentication: true
 * Request
-  * Method: PUT
-  * URL: '/api/images/:imageId'
+  * Method: PATCH
+  * URL: '/api/images'
   * Body:
 
     ```json
     {
+      "likeableType": "question",
+      "likeableId": 1,
       "url": " new url"
     }
     ```
