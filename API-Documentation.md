@@ -295,7 +295,7 @@ Returns the user's Questions.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
 {
     "Questions": [
         {
@@ -315,7 +315,7 @@ Returns the user's Questions.
         }
     ]
 }
-    ```
+```
 
 ### Get Question by questionId
 
