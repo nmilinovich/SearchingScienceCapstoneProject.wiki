@@ -630,6 +630,23 @@ Edits the Question with the provided id;
     }
     ```
 
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "title": "Title is required",
+        "description": "Description is required"
+        "type": "Subject type is required"
+      }
+    }
+    ```
+
 ### Delete Question by question id
 Deletes question by id.
 
@@ -685,24 +702,44 @@ Returns all Answers created by the user.
   * Body:
 
     ```json
-    {
-      "Answers": [
-            {
-              "id": 1,
-              "userId": 2,
-              "questionId": 1,
-              "title": "My answer",
-              "description": "My description",
-            },
-            {
-              "id": 2,
-              "userId": 2,
-              "questionId": 3,
-              "title": "My answer",
-              "description": "My description",
-            },
-      ]
-    }
+{
+    "Answers": [
+        {
+            "id": 1,
+            "userId": 1,
+            "questionId": 1,
+            "description": "Answer 1",
+            "createdAt": "2024-04-16T05:42:33.230Z",
+            "updatedAt": "2024-04-16T05:42:33.230Z",
+            "Images": [
+                {
+                    "url": "my newest url"
+                }
+            ],
+            "numLikes": 2
+        },
+        {
+            "id": 4,
+            "userId": 1,
+            "questionId": 2,
+            "description": "newer answer description",
+            "createdAt": "2024-04-16T05:42:33.230Z",
+            "updatedAt": "2024-04-16T05:52:17.933Z",
+            "Images": [],
+            "numLikes": 0
+        },
+        {
+            "id": 7,
+            "userId": 1,
+            "questionId": 3,
+            "description": "Answer 7",
+            "createdAt": "2024-04-16T05:42:33.230Z",
+            "updatedAt": "2024-04-16T05:42:33.230Z",
+            "Images": [],
+            "numLikes": 0
+        }
+    ]
+}
     ```
 
 ### Create an answer for a specific question
@@ -740,7 +777,7 @@ Creates and returns a new answer for the question.
     }
     ```
 
-* Error Response: Body validation errors
+* Error response: Body validation errors
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
@@ -750,12 +787,12 @@ Creates and returns a new answer for the question.
     {
       "message": "Bad Request",
       "errors": {
-        "type": "Task type is required",
-        "title": "Answer title is required",
-        "description": "Answer description is required"
+        "questionId": "QuesionId is required",
+        "description": "Description is required"
       }
     }
     ```
+
 
 * Error response: Question could not be found
   * Status Code: 404
@@ -785,8 +822,7 @@ Updates and returns a user's existing Answer.
 
     ```json
     {
-           "title": "My answer",
-           "description": "My description",
+         "description": "My description",
     }
     ```
 
@@ -815,6 +851,21 @@ Updates and returns a user's existing Answer.
     ```json
     {
       "message": "Answer couldn't be found"
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "description": "Description is required"
+      }
     }
     ```
 
@@ -851,6 +902,185 @@ Deletes a user's existing Answer.
     ```json
     {
       "message": "Answer couldn't be found"
+    }
+    ```
+
+## Comments
+
+### Get all of the Current User's Comments
+
+Returns all Comments created by the user.
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: '/api/comments/current'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+{
+    "Comments": [
+        {
+            "id": 1,
+            "userId": 1,
+            "commentableType": "question",
+            "commentableId": 1,
+            "description": "Comment 1",
+            "createdAt": "2024-04-16T05:42:33.235Z",
+            "updatedAt": "2024-04-16T05:42:33.235Z",
+            "numLikes": 1
+        },
+        {
+            "id": 6,
+            "userId": 1,
+            "commentableType": "answer",
+            "commentableId": 1,
+            "description": "Comment 6",
+            "createdAt": "2024-04-16T05:42:33.235Z",
+            "updatedAt": "2024-04-16T05:42:33.235Z",
+            "numLikes": 0
+        }
+    ]
+}
+    ```
+
+### Create a new comment on a question or answer.
+* Require Authentication: true
+
+* Request
+  * Method: POST
+  * URL: '/api/comments'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "commentableType": "question"
+      "commentableId": 1,
+      "description": "new comment"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "userId": 3,
+      "commentableType": "question",
+      "commentableId": 1,
+      "description": "new comment",
+    }
+    ```
+
+
+### Edit a comment of a Question or Answer.
+
+Changes a question or answers comment.
+
+* Require Authentication: true
+* Require proper authorization: Comment must belong to the current user
+
+* Request
+  * Method: PATCH
+  * URL: '/api/comments/:commentId'
+  * Body:
+
+    ```json
+    {
+      "description": "my newest comment"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+{
+    "id": 11,
+    "userId": 1,
+    "commentableType": "question",
+    "commentableId": 3,
+    "description": "my newest comment",
+    "createdAt": "2024-04-16T09:32:40.400Z",
+    "updatedAt": "2024-04-16T09:38:35.074Z"
+}
+    ```
+
+* Error response: Couldn't find a comment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Comment couldn't be found"
+    }
+    ```
+
+* Error response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "description": "Description is required"
+      }
+    }
+    ```
+
+### Delete a comment from an associated question or answer.
+
+Removes a comment created by the user.
+
+* Require Authentication: true
+* Require proper authorization: Comment must belong to the current user
+
+* Request
+  * Method: DELETE
+  * URL: '/api/comments/:commentId'
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+
+
+* Error response: Couldn't find a Comment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Comment couldn't be found"
     }
     ```
 
@@ -910,7 +1140,7 @@ Changes status of the like.
     ```
 
 * Successful Response
-  * Status Code: 201
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -922,6 +1152,18 @@ Changes status of the like.
       "likeableType": "question",
       "likeableId": 4,
       "dislike": true,
+    }
+    ```
+
+* Error response: Couldn't find a like with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Like couldn't be found"
     }
     ```
 
@@ -1014,7 +1256,7 @@ Changes an image of a question or answer.
     ```
 
 * Successful Response
-  * Status Code: 201
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1026,6 +1268,18 @@ Changes an image of a question or answer.
       "likeableType": "question",
       "likeableId": 1,
       "url": "new url",
+    }
+    ```
+
+* Error response: Couldn't find an image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Image couldn't be found"
     }
     ```
 
@@ -1051,7 +1305,7 @@ Removes an image created by the user.
     }
 
 
-* Error response: Couldn't find an Answer with the specified id
+* Error response: Couldn't find an Image with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
