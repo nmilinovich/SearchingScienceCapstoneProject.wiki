@@ -294,22 +294,25 @@ Returns the user's Questions.
   * Body:
 
     ```json
-    {
-      "Questions": [
+{
+    "Questions": [
         {
-         "id": 1,
-         "userId": 1,
-         "title": "why",
-         "description": "does it work like this",
-        },
+            "id": 1,
+            "userId": 1,
+            "title": "How do I find out health things",
+            "description": "These are my legitimate concerns",
+            "type": "biology",
+            "createdAt": "2024-04-15T08:56:06.119Z",
+            "updatedAt": "2024-04-15T08:56:06.119Z",
+            "Images": [
                 {
-         "id": 2,
-         "userId": 1,
-         "title": "how",
-         "description": "will it work like this",
+                    "url": "url 1"
+                }
+            ],
+            "numLikes": 3
         }
-      ]
-    }
+    ]
+}
     ```
 
 ### Get Question by questionId
