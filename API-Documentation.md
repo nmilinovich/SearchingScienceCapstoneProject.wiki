@@ -721,7 +721,6 @@ Creates and returns a new answer for the question.
     ```json
             {
               "questionId": 1
-              "title": "My answer",
               "description": "My description",
             },
     ```
@@ -737,7 +736,6 @@ Creates and returns a new answer for the question.
            "id": 1,
            "userId": 2,
            "questionId": 1,
-           "title": "My answer",
            "description": "My description",
     }
     ```
