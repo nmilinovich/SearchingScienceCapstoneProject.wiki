@@ -897,12 +897,14 @@ Changes status of the like.
 
 * Require Authentication: true
 * Request
-  * Method: PUT
-  * URL: '/api/likes/:likeId'
+  * Method: PATCH
+  * URL: '/api/likes'
   * Body:
 
     ```json
     {
+      "likeableType": "question",
+      "likeableId": 4
       "dislike": true
     }
     ```
@@ -918,7 +920,7 @@ Changes status of the like.
       "id": 2,
       "userId": 3,
       "likeableType": "question",
-      "likeableId": 1,
+      "likeableId": 4,
       "dislike": true,
     }
     ```
