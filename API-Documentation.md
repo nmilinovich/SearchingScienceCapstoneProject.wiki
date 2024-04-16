@@ -713,14 +713,14 @@ Creates and returns a new answer for the question.
 
 * Request
   * Method: POST
-  * URL: '/api/questions/:questionId/answers'
+  * URL: '/api/answers'
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
             {
-              "questionId": 1, ?
+              "questionId": 1
               "title": "My answer",
               "description": "My description",
             },
