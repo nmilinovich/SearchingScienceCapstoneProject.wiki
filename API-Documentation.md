@@ -259,6 +259,7 @@ Returns the user's Questions.
          "userId": 1,
          "title": "why",
          "description": "does it work like this",
+         "type": "physics",
          "bookmarkId": 1,
          "Images": [],
          "numLikes": 0
@@ -268,6 +269,7 @@ Returns the user's Questions.
          "userId": 3,
          "title": "how",
          "description": "will it work like this",
+         "type": "physics",
          "bookmarkId": 1
          "Images": [],
          "numLikes": 0
@@ -338,6 +340,7 @@ Returns the user's Questions.
          "userId": 1,
          "title": "why",
          "description": "does it work like this",
+         "type": "chemistry",
          "image": "url",
          "comments": [
            {
@@ -535,7 +538,8 @@ Creates and returns the user's Question.
     ```json
     {
       "title": "Tell Me",
-      "description": "About Me"
+      "description": "About Me",
+      "type": "chemistry"
     }
     ```
 
@@ -551,6 +555,7 @@ Creates and returns the user's Question.
       "user_id": 1,
       "title": "Tell Me",
       "description": "About Me",
+      "type": "chemistry",
       "created_at": "2021-11-19 20:39:36",
       "updated_at": "2021-11-19 20:39:36"
     }
@@ -568,6 +573,7 @@ Creates and returns the user's Question.
       "errors": {
         "title": "Title is required",
         "description": "Description is required"
+        "type": "Subject type is required"
       }
     }
     ```
@@ -575,7 +581,7 @@ Creates and returns the user's Question.
 
 ### Edit Question by question id
 
-Edits the Question with provided id;  
+Edits the Question with the provided id;  
 
 * Require Authentication: true
 * Require proper authorization: Question must belong to the current user
@@ -589,7 +595,8 @@ Edits the Question with provided id;
     ```json
     {
       "title": "Tell Me",
-      "description": "About Me"
+      "description": "About Me",
+      "type": "biology"
     }
     ```
 
@@ -605,6 +612,7 @@ Edits the Question with provided id;
       "user_id": 1,
       "title": "Tell Me",
       "description": "About Me",
+      "type": "biology",
       "created_at": "2021-11-19 20:39:36",
       "updated_at": "2021-11-19 21:39:36"
     }
