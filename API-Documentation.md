@@ -334,184 +334,156 @@ Returns the user's Questions.
     * Content-Type: application/json
   * Body:
 
-    ```json
-       {
-         "id": 1,
-         "userId": 1,
-         "title": "why",
-         "description": "does it work like this",
-         "type": "chemistry",
-         "image": "url",
-         "comments": [
-           {
-           "id": 1,
-           "userId": 1,
-           "commentableType": "question",
-           "commentableId": 1,
-           "title": "need this info",
-           "description": "need to know",
-           },
-          ],
-          "Likes": [
-             {
-               "id": 2,
-               "userId": 1,
-               "likeType": "answers",
-               "likeId": 1,
-               "dislike": false,
-             },
-          ],
-         "answers: [
-            {
-              "id": 1,
-              "userId": 2,
-              "questionId": 1,
-              "title": "My answer",
-              "description": "My description",
-              "image": "url",
-              "Comments": [
-                  {
-                  "id": 1,
-                  "userId": 1,
-                  "commentableType": "answer",
-                  "commentableId": 1,
-                  "title": "need this info",
-                  "description": "need to know",
-                  },
-                  {
-                  "id": 2,
-                  "userId": 1,
-                  "commentableType": "answer",
-                  "commentableId": 1,
-                  "title": "need more info",
-                  "description": "help me help you",
-                  },
-               ]
-                  "Likes": [
-                      {
-                        "id": 2,
-                        "userId": 1,
-                        "likeType": "answers",
-                        "likeId": 1,
-                        "dislike": false,
-                      }
-                  ],
-            },
-          ]
-       }
-    ```
-
-
-or currently
-
-   ```json
+```json
 {
-    "Question": {
-        "id": 1,
-        "userId": 1,
-        "title": "How do I find out health things",
-        "description": "These are my legitimate concerns",
-        "type": "biology",
-        "createdAt": "2024-04-15T08:56:06.119Z",
-        "updatedAt": "2024-04-15T08:56:06.119Z",
-        "Answers": [
-            {
-                "id": 1,
-                "userId": 1,
-                "questionId": 1,
-                "description": "Answer 1",
-                "createdAt": "2024-04-15T08:56:06.123Z",
-                "updatedAt": "2024-04-15T08:56:06.123Z",
-                "Images": [
-                    {
-                        "id": 3,
-                        "userId": 1,
-                        "imageableType": "answer",
-                        "imageableId": 1,
-                        "url": "url 3",
-                        "createdAt": "2024-04-15T08:56:06.135Z",
-                        "updatedAt": "2024-04-15T08:56:06.135Z"
-                    }
-                ],
-                "Comments": [
-                    {
-                        "id": 6,
-                        "userId": 1,
-                        "commentableType": "answer",
-                        "commentableId": 1,
-                        "description": "Comment 6",
-                        "createdAt": "2024-04-15T08:56:06.128Z",
-                        "updatedAt": "2024-04-15T08:56:06.128Z",
-                        "numLikes": 0
-                    }
-                ],
-                "numLikes": 2
+    "id": 1,
+    "userId": 1,
+    "title": "Why does arm and leg hair have a growth limit while head hair appears to grow continuously?",
+    "description": "Why does arm and leg hair stop growing at a certain length, whereas head hair seems to have no limit to its growth?",
+    "type": "biology",
+    "createdAt": "2024-04-19T03:45:32.863Z",
+    "updatedAt": "2024-04-19T03:45:32.863Z",
+    "questionOwner": {
+        "username": "Demo-lition"
+    },
+    "Answers": [
+        {
+            "id": 1,
+            "userId": 1,
+            "questionId": 1,
+            "description": "Answer 1",
+            "createdAt": "2024-04-19T03:45:32.869Z",
+            "updatedAt": "2024-04-19T03:45:32.869Z",
+            "Images": [
+                {
+                    "id": 3,
+                    "userId": 1,
+                    "imageableType": "answer",
+                    "imageableId": 1,
+                    "url": "url 3",
+                    "createdAt": "2024-04-19T03:45:32.892Z",
+                    "updatedAt": "2024-04-19T03:45:32.892Z"
+                }
+            ],
+            "Comments": [
+                {
+                    "id": 6,
+                    "userId": 1,
+                    "commentableType": "answer",
+                    "commentableId": 1,
+                    "description": "Comment 6",
+                    "createdAt": "2024-04-19T03:45:32.882Z",
+                    "updatedAt": "2024-04-19T03:45:32.882Z",
+                    "numLikes": 0
+                }
+            ],
+            "answerOwner": {
+                "username": "Demo-lition"
             },
-            {
-                "id": 4,
-                "userId": 1,
-                "questionId": 2,
-                "description": "Answer 4",
-                "createdAt": "2024-04-15T08:56:06.123Z",
-                "updatedAt": "2024-04-15T08:56:06.123Z",
-                "Images": [],
-                "Comments": [
-                    {
-                        "id": 9,
-                        "userId": 3,
-                        "commentableType": "answer",
-                        "commentableId": 4,
-                        "description": "Comment 9",
-                        "createdAt": "2024-04-15T08:56:06.128Z",
-                        "updatedAt": "2024-04-15T08:56:06.128Z",
-                        "numLikes": 0
-                    }
-                ],
-                "numLikes": 0
+            "numLikes": 2
+        },
+        {
+            "id": 2,
+            "userId": 2,
+            "questionId": 1,
+            "description": "Each hair goes through a cycle of growth, rest, and shedding. It is simply that head hair grows for 2-8 years while body hair grows for 30-45 days only. That means that, rather than body hair growing shorter, it simply doesn't have enough time to grow longer. As such, even head hair has its limits; while some people manage to grow very long hair, other people will find that their hair won't grow past the middle of their back. And finally, the reason we don't notice those hair phases is because each follicle has its own schedule, so every day you're shedding older hair and growing new ones. It's just that the shorter hair isn't as noticeable. That's also the reason laser treatments take many sessions, because they target the growth phase, so it fails to kill hairs that are in the rest or shedding phase. And that also explains why (if you live with a long haired person) the house is always covered in hair yet that person never gets bald",
+            "createdAt": "2024-04-19T03:45:32.869Z",
+            "updatedAt": "2024-04-19T03:45:32.869Z",
+            "Images": [],
+            "Comments": [
+                {
+                    "id": 7,
+                    "userId": 2,
+                    "commentableType": "answer",
+                    "commentableId": 2,
+                    "description": "Comment 7",
+                    "createdAt": "2024-04-19T03:45:32.882Z",
+                    "updatedAt": "2024-04-19T03:45:32.882Z",
+                    "numLikes": 0
+                }
+            ],
+            "answerOwner": {
+                "username": "FakeUser1"
             },
-            {
-                "id": 7,
-                "userId": 1,
-                "questionId": 3,
-                "description": "Answer 7",
-                "createdAt": "2024-04-15T08:56:06.123Z",
-                "updatedAt": "2024-04-15T08:56:06.123Z",
-                "Images": [],
-                "Comments": [],
-                "numLikes": 0
-            }
-        ],
-        "Comments": [
-            {
-                "id": 1,
-                "userId": 1,
-                "commentableType": "question",
-                "commentableId": 1,
-                "description": "Comment 1",
-                "createdAt": "2024-04-15T08:56:06.128Z",
-                "updatedAt": "2024-04-15T08:56:06.128Z",
-                "numLikes": 0
+            "numLikes": 0
+        },
+        {
+            "id": 3,
+            "userId": 3,
+            "questionId": 1,
+            "description": "Answer 3",
+            "createdAt": "2024-04-19T03:45:32.869Z",
+            "updatedAt": "2024-04-19T03:45:32.869Z",
+            "Images": [],
+            "Comments": [
+                {
+                    "id": 8,
+                    "userId": 5,
+                    "commentableType": "answer",
+                    "commentableId": 3,
+                    "description": "Comment 8",
+                    "createdAt": "2024-04-19T03:45:32.882Z",
+                    "updatedAt": "2024-04-19T03:45:32.882Z",
+                    "numLikes": 0
+                }
+            ],
+            "answerOwner": {
+                "username": "FakeUser2"
             },
-            {
-                "id": 2,
-                "userId": 2,
-                "commentableType": "question",
-                "commentableId": 1,
-                "description": "Comment 2",
-                "createdAt": "2024-04-15T08:56:06.128Z",
-                "updatedAt": "2024-04-15T08:56:06.128Z",
-                "numLikes": 0
-            }
-        ],
-        "Images": [
-            {
-                "url": "url 1"
-            }
-        ],
-        "numLikes": -1
-    }
+            "numLikes": 0
+        }
+    ],
+    "Comments": [
+        {
+            "id": 1,
+            "userId": 1,
+            "commentableType": "question",
+            "commentableId": 1,
+            "description": "Comment 1",
+            "createdAt": "2024-04-19T03:45:32.882Z",
+            "updatedAt": "2024-04-19T03:45:32.882Z",
+            "commentOwner": {
+                "username": "Demo-lition"
+            },
+            "numLikes": 0
+        },
+        {
+            "id": 2,
+            "userId": 2,
+            "commentableType": "question",
+            "commentableId": 1,
+            "description": "Comment 2",
+            "createdAt": "2024-04-19T03:45:32.882Z",
+            "updatedAt": "2024-04-19T03:45:32.882Z",
+            "commentOwner": {
+                "username": "FakeUser1"
+            },
+            "numLikes": 0
+        }
+    ],
+    "Images": [
+        {
+            "id": 1,
+            "userId": 1,
+            "imageableType": "question",
+            "imageableId": 1,
+            "url": "https://external-preview.redd.it/most-of-my-leg-hair-grows-in-groups-of-3-v0-LB19BTNCC3LqEzD2_gBRpDy_IKkyShHPpDpeRHKpu4g.jpg?width=640&crop=smart&auto=webp&s=65438c8ee0ca2d734351f888d009f946ecf7329b",
+            "createdAt": "2024-04-19T03:45:32.892Z",
+            "updatedAt": "2024-04-19T03:45:32.892Z"
+        },
+        {
+            "id": 2,
+            "userId": 1,
+            "imageableType": "question",
+            "imageableId": 1,
+            "url": "https://www.marthastewart.com/thmb/PrIw3eXt0Rz4x7n5G1I6H_pdobI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/hair-part-salon-getty-0421-2000-41dd599b36a749188478fc805b2f7f72.jpg",
+            "createdAt": "2024-04-19T03:45:32.892Z",
+            "updatedAt": "2024-04-19T03:45:32.892Z"
+        }
+    ],
+    "numLikes": -1
 }
-   ```
+```
 
 
 * Error response: Question with given id does not exist
